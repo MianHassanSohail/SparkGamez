@@ -105,7 +105,6 @@ h1 span{color:var(--yellow)}
 .minis h4{font-size:1.125rem}
 .minis .meta{color:#66517F;font-size:.9375rem;line-height:1.35;margin-top:4px}
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin:44px 0 72px}
-.also{margin-top:52px;padding-top:24px;border-top:3px solid var(--plum);max-width:none}
 
 .about{background:var(--teal);color:var(--plum)}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-bottom:56px}
