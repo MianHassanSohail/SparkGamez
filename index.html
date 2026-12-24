@@ -1,676 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Preload Critical Images -->
-    <link rel="preload" as="image" href="attached_assets/Logo.png">
-    <link rel="preload" as="image" href="attached_assets/favicon.png">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="attached_assets/favicon.png">
-    <link rel="icon" type="image/svg+xml" href="attached_assets/favicon.svg">
-
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Spark Games ignites creativity and innovation in gaming. Discover our portfolio, team, and career opportunities.">
-    <meta name="keywords" content="Spark Games, Game Studio, Mobile Games, PC Games, VR, WebGL, Careers, Contact">
-    <meta name="author" content="Spark Gamez Studio">
-
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Spark Games - Spark the Fun">
-    <meta property="og:description" content="Explore Spark Games' innovative portfolio, meet the team, and join our creative journey.">
-    <meta property="og:image" content="attached_assets/Logo.png">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://yourdomain.com/">
-
-    <title>Spark Games - Spark the Fun</title>
-    <!-- Defer Tailwind and Font Awesome -->
-    <script src="https://cdn.tailwindcss.com" defer></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'spark-yellow': '#FFD700',
-                        'spark-orange': '#FF8C00',
-                        'spark-cyan': '#00CED1',
-                        'spark-teal': '#20B2AA',
-                        'spark-purple': '#6A0DAD',
-                        'dark-bg': '#0a0a0a',
-                        'dark-surface': '#1a1a1a',
-                        'dark-surface-2': '#2a2a2a'
-                    },
-                    animation: {
-                        'glow-pulse': 'glow-pulse 2s ease-in-out infinite alternate',
-                        'float': 'float 3s ease-in-out infinite',
-                        'slide-in': 'slide-in 0.6s ease-out'
-                    }
-                }
-            }
-        }
-        (function(){
-        emailjs.init("service_56y9afp"); // Replace with your EmailJS user ID
-    })();
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spark Games: Spark the Fun</title>
+  <meta name="description" content="Spark Games makes mobile, PC and VR games. See our games and what we are building next.">
+  <meta name="author" content="Spark Gamez Studio">
+  <meta name="theme-color" content="#24103F">
+  <meta property="og:title" content="Spark Games: Spark the Fun">
+  <meta property="og:description" content="Spark Games makes mobile, PC and VR games. See our games and what we are building next.">
+  <meta property="og:image" content="https://sparkgamez.github.io/attached_assets/games/emergency-driver.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sparkgamez.github.io/">
+  <link rel="icon" type="image/png" sizes="32x32" href="attached_assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="attached_assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-dark-bg text-white overflow-x-hidden">
-<!-- Navigation -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/90 backdrop-blur-md border-b border-spark-cyan/20 transition-all duration-300 h-20" id="navbar">
-    <div class="container mx-auto px-6 h-full">
-        <div class="flex items-center justify-between h-full">
-            <div class="flex items-center h-full">
-                <img src="attached_assets/Logo.png" 
-                     alt="Spark Games" 
-                     class="h-full w-auto object-contain">
-            </div>
-            
-            <div class="hidden md:flex space-x-8">
-                <a href="#home" class="nav-link" data-section="home">Home</a>
-                <a href="#about" class="nav-link" data-section="about">About Us</a>
-                <a href="#games" class="nav-link" data-section="games">Games</a>
-                <a href="#careers" class="nav-link" data-section="careers">Careers</a>
-                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-            </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="navbar">
+  <a class="brand" href="#home"><img src="attached_assets/Logo.png" alt="Spark Games home"></a>
+  <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a href="#games">Games</a><a href="#making">In the works</a><a href="#record">Track record</a><a href="#about">Studio</a><a href="#careers">Careers</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-            <button class="md:hidden text-spark-yellow" id="mobile-menu-btn">
-                <i class="fas fa-bars text-2xl"></i>
-            </button>
-        </div>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="hero-art"><img id="heroArt" src="attached_assets/games/sheru-bhai.webp" alt="Sheru Bhai: Rise of the Don artwork" style="object-position:88% 50%" fetchpriority="high"></div>
+    <div class="hero-copy">
+      <h1>Spark the fun, <span>play the game!</span></h1>
+      <div class="now" aria-live="polite">
+        <p class="status" id="heroStatus">In development for Android</p>
+        <h2 id="heroTitle">Sheru Bhai: Rise of the Don</h2>
+        <a class="btn" id="heroCta" href="#making">See what we’re making</a>
+      </div>
     </div>
-</nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-spark-purple/20 via-dark-bg to-spark-cyan/20"></div>
-        <div class="absolute inset-0 bg-circuit-pattern opacity-10"></div>
-        
-        <div class="container mx-auto px-6 relative z-10 text-center">
-            <div class="animate-slide-in">
-                <h1 class="text-5xl md:text-7xl font-bold mb-6 glow-text-hero" data-text="Igniting Gaming">
-                    SPARK THE FUN,<br>
-                    <span class="text-spark-cyan">PLAY THE GAME!</span>
-                </h1>
-                <p class="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto">
-                    Where creativity sparks innovation to deliver unforgettable gaming adventures across all platforms
-                </p>
-                <button class="glow-button text-lg px-8 py-4" onclick="scrollToSection('games')">
-                    <i class="fas fa-gamepad mr-2"></i>
-                    Explore Our Games
-                </button>
-            </div>
-        </div>
-
-        <!-- Floating Elements -->
-        <div class="absolute top-20 left-10 w-4 h-4 bg-spark-yellow rounded-full animate-float opacity-60"></div>
-        <div class="absolute top-40 right-20 w-6 h-6 bg-spark-cyan rounded-full animate-float opacity-40" style="animation-delay: 1s"></div>
-        <div class="absolute bottom-40 left-20 w-3 h-3 bg-spark-orange rounded-full animate-float opacity-50" style="animation-delay: 2s"></div>
-    </section>
-
-    <!-- About Us Section -->
-    <section id="about" class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 glow-text" data-text="About Us">About Us</h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    We are passionate game developers pushing the boundaries of interactive entertainment
-                </p>
-            </div>
-
-            <!-- Stats Counter -->
-            <div class="grid md:grid-cols-2 gap-8 mb-12 max-w-2xl mx-auto">
-                <div class="glass-card p-6 text-center">
-                    <div class="text-3xl font-bold text-spark-yellow mb-2">50+</div>
-                    <div class="text-gray-300">Projects Completed</div>
-                </div>
-                <div class="glass-card p-6 text-center">
-                    <div class="text-3xl font-bold text-spark-cyan mb-2">20+</div>
-                    <div class="text-gray-300">Happy Clients</div>
-                </div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-12 mb-20">
-                <div class="space-y-8">
-                    <div class="glass-card p-8">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-bullseye text-spark-yellow text-3xl mr-4"></i>
-                            <h3 class="text-2xl font-bold">Our Mission</h3>
-                        </div>
-                        <p class="text-gray-300 leading-relaxed">
-                            To spark creativity and ignite passion in gaming by delivering innovative, 
-                            engaging experiences that bring players together and create unforgettable 
-                            moments across all platforms and genres.
-                        </p>
-                    </div>
-
-                    <div class="glass-card p-8">
-                        <div class="flex items-center mb-4">
-                            <i class="fas fa-heart text-spark-orange text-3xl mr-4"></i>
-                            <h3 class="text-2xl font-bold">Our Values</h3>
-                        </div>
-                        <ul class="text-gray-300 space-y-2">
-                            <li class="flex items-center"><i class="fas fa-check text-spark-cyan mr-2"></i> Innovation & Creativity</li>
-                            <li class="flex items-center"><i class="fas fa-check text-spark-cyan mr-2"></i> Player-Centric Design</li>
-                            <li class="flex items-center"><i class="fas fa-check text-spark-cyan mr-2"></i> Technical Excellence</li>
-                            <li class="flex items-center"><i class="fas fa-check text-spark-cyan mr-2"></i> Collaborative Spirit</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="glass-card p-8">
-                    <div class="flex items-center mb-4">
-                        <i class="fas fa-history text-spark-purple text-3xl mr-4"></i>
-                        <h3 class="text-2xl font-bold">Our Story</h3>
-                    </div>
-                    <div class="text-gray-300 leading-relaxed space-y-4">
-                        <p>
-                            Founded in 2019 by a team of passionate developers and creative minds, Spark Games 
-                            ignited from a shared vision to create games that spark joy, creativity, and lasting 
-                            connections between players across the globe.
-                        </p>
-                        <p>
-                            From our energetic beginnings as an indie studio to becoming a bright light in the 
-                            gaming industry, we've consistently delivered innovative experiences that light up 
-                            players' worlds across mobile, PC, VR, and web platforms.
-                        </p>
-                        <p>
-                            Today, we continue to fuel the future of gaming with bold ideas, vibrant visuals, 
-                            and gameplay that sparks imagination and brings communities together worldwide.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Team Section -->
-            <div class="text-center mb-12">
-                <h3 class="text-3xl font-bold mb-6 glow-text" data-text="Our Team">Our Team</h3>
-                <p class="text-xl text-gray-300">Meet the minds behind the magic</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
-                <div class="team-card">
-                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                        <img src="attached_assets/generated_images/Sci-fi_cartoon_CEO_Hassan_34dce6c4.png" 
-                             alt="Team Member" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Hassan</h4>
-                    <p class="text-spark-yellow mb-2">CEO</p>
-                    <p class="text-gray-400 text-sm">Visionary leader driving the strategic direction and growth of Spark Games</p>
-                </div>
-                <div class="team-card">
-                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                        <img src="attached_assets/generated_images/Sci-fi_cartoon_HR_Hafsa_92e8b593.png" 
-                             alt="Team Member" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Hafsa</h4>
-                        <p class="text-spark-teal mb-2">CTO & HR Manager</p>
-                        <p class="text-gray-400 text-sm">
-                        People Ops Specialist and CTO, driving talent growth, tech strategy, and digital transformation                        </p>
-                </div>
-                <div class="team-card">
-                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                        <img src="attached_assets/generated_images/Sci-fi_cartoon_Creative_Director_Alishba_ac33fea0.png" 
-                             alt="Team Member" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Alishba</h4>
-                    <p class="text-spark-cyan mb-2">Creative Director</p>
-                    <p class="text-gray-400 text-sm">Creative mastermind shaping the artistic vision and innovative game concepts</p>
-                </div>
-
-                <div class="team-card">
-                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                        <img src="attached_assets/generated_images/Sci-fi_cartoon_Production_Director_Yusuf_b3722ed4.png" 
-                             alt="Team Member" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Yusuf</h4>
-                    <p class="text-spark-orange mb-2">Production Director</p>
-                    <p class="text-gray-400 text-sm">Production expert ensuring smooth project delivery and team coordination</p>
-                </div>
-
-                <div class="team-card">
-                    <div class="relative overflow-hidden rounded-lg mb-4 aspect-square">
-                        <img src="attached_assets/generated_images/Sci-fi_cartoon_Lead_Developer_Ali_938bd986.png" 
-                             alt="Team Member" class="w-full h-full object-cover" loading="lazy">
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Ali</h4>
-                    <p class="text-spark-purple mb-2">Lead Developer</p>
-                    <p class="text-gray-400 text-sm">Technical lead specializing in game engines, architecture, and performance optimization</p>
-                </div>
-
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- Games Showcase Section -->
-    <section id="games" class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 glow-text" data-text="Our Games">Our Games</h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    Discover our portfolio of innovative games across multiple platforms
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Mobile Game Card -->
-                <div class="game-card mobile-card" data-category="mobile">
-                    <div class="game-card-header">
-                        <i class="fas fa-mobile-alt text-3xl text-spark-cyan mb-4"></i>
-                        <span class="game-badge mobile-badge">Mobile</span>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Spark Runner</h3>
-                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
-                        An electrifying endless runner that sparks excitement with vibrant worlds and addictive gameplay mechanics.
-                    </p>
-                    <div class="game-stats mb-6">
-                        <div class="flex justify-between text-sm text-gray-400">
-                            <span><i class="fas fa-download mr-1"></i>2M+ Downloads</span>
-                            <span><i class="fas fa-star mr-1"></i>4.8 Rating</span>
-                        </div>
-                    </div>
-                    <button class="glow-button w-full">
-                        <i class="fas fa-info-circle mr-2"></i>Learn More
-                    </button>
-                </div>
-
-                <!-- PC Game Card -->
-                <div class="game-card pc-card" data-category="pc">
-                    <div class="game-card-header">
-                        <i class="fas fa-desktop text-3xl text-spark-purple mb-4"></i>
-                        <span class="game-badge pc-badge">PC</span>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Electric Realms</h3>
-                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
-                        A massive multiplayer RPG that ignites adventure across electric realms with stunning graphics and captivating stories.
-                    </p>
-                    <div class="game-stats mb-6">
-                        <div class="flex justify-between text-sm text-gray-400">
-                            <span><i class="fas fa-users mr-1"></i>500K+ Players</span>
-                            <span><i class="fas fa-trophy mr-1"></i>Game Awards</span>
-                        </div>
-                    </div>
-                    <button class="glow-button w-full">
-                        <i class="fas fa-info-circle mr-2"></i>Learn More
-                    </button>
-                </div>
-
-                <!-- VR Game Card -->
-                <div class="game-card vr-card" data-category="vr">
-                    <div class="game-card-header">
-                        <i class="fas fa-vr-cardboard text-3xl text-spark-orange mb-4"></i>
-                        <span class="game-badge vr-badge">VR</span>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Spark Nexus VR</h3>
-                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
-                        An electrifying virtual reality experience that sparks wonder and blurs reality with digital magic.
-                    </p>
-                    <div class="game-stats mb-6">
-                        <div class="flex justify-between text-sm text-gray-400">
-                            <span><i class="fas fa-eye mr-1"></i>Next-Gen VR</span>
-                            <span><i class="fas fa-brain mr-1"></i>AI-Powered</span>
-                        </div>
-                    </div>
-                    <button class="glow-button w-full">
-                        <i class="fas fa-info-circle mr-2"></i>Learn More
-                    </button>
-                </div>
-
-                <!-- WebGL Game Card -->
-                <div class="game-card webgl-card" data-category="web">
-                    <div class="game-card-header">
-                        <i class="fas fa-globe text-3xl text-cyan-400 mb-4"></i>
-                        <span class="game-badge webgl-badge">WebGL</span>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-3">Stellar Conquest</h3>
-                    <p class="text-gray-300 mb-6 text-sm leading-relaxed">
-                        Browser-based strategy game with console-quality graphics powered by advanced WebGL technology.
-                    </p>
-                    <div class="game-stats mb-6">
-                        <div class="flex justify-between text-sm text-gray-400">
-                            <span><i class="fas fa-play mr-1"></i>Play Instantly</span>
-                            <span><i class="fas fa-rocket mr-1"></i>Web3 Ready</span>
-                        </div>
-                    </div>
-                    <button class="glow-button w-full">
-                        <i class="fas fa-info-circle mr-2"></i>Learn More
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Careers Section -->
-    <section id="careers" class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 glow-text" data-text="Careers">Join Our Team</h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    Be part of the next generation of game development
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="career-card">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Game Artist</h3>
-                            <p class="text-spark-cyan text-sm">Full-time • Remote</p>
-                        </div>
-                        <i class="fas fa-palette text-2xl text-spark-cyan"></i>
-                    </div>
-                    <p class="text-gray-300 text-sm mb-6">
-                        Create stunning visual assets, concept art, and 2D graphics that bring our game worlds to life. 
-                        Work with our creative team to establish and maintain visual standards across all projects.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="skill-tag">Digital Art</span>
-                        <span class="skill-tag">Concept Design</span>
-                        <span class="skill-tag">Adobe Creative Suite</span>
-                        <span class="skill-tag">Game Art</span>
-                    </div>
-                    <button class="glow-button w-full" onclick="openApplicationModal('Game Artist')">
-                        <i class="fas fa-paper-plane mr-2"></i>Apply Now
-                    </button>
-                </div>
-
-                <div class="career-card">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h3 class="text-xl font-bold mb-2">Unity Developer</h3>
-                            <p class="text-spark-orange text-sm">Full-time • Remote</p>
-                        </div>
-                        <i class="fas fa-code text-2xl text-spark-orange"></i>
-                    </div>
-                    <p class="text-gray-300 text-sm mb-6">
-                        Join our development team to build engaging games using Unity engine. Experience with C# programming, 
-                        game mechanics implementation, and cross-platform development is essential.
-                    </p>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="skill-tag">Unity</span>
-                        <span class="skill-tag">C#</span>
-                        <span class="skill-tag">Game Development</span>
-                        <span class="skill-tag">Cross-Platform</span>
-                    </div>
-                    <button class="glow-button w-full" onclick="openApplicationModal('Unity Developer')">
-                        <i class="fas fa-paper-plane mr-2"></i>Apply Now
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 relative">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-bold mb-6 glow-text" data-text="Contact">Get In Touch</h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    Ready to collaborate or have a question? We'd love to hear from you.
-                </p>
-            </div>
-
-            <div class="max-w-4xl mx-auto">
-                <div class="grid md:grid-cols-2 gap-12">
-                    <!-- Contact Form -->
-                    <div class="glass-card p-8">
-                        <h3 class="text-2xl font-bold mb-6">Send us a message</h3>
-                        <form id="contactForm" class="space-y-6" onsubmit="handleContactSubmit(event)">
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">Name *</label>
-                                <input type="text" 
-                                       id="contactName" 
-                                       name="name"
-                                       required
-                                       class="form-input w-full px-4 py-3 bg-dark-surface border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                       placeholder="Your full name">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">Email *</label>
-                                <input type="email" 
-                                       id="contactEmail" 
-                                       name="email"
-                                       required
-                                       class="form-input w-full px-4 py-3 bg-dark-surface border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                       placeholder="your@email.com">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">Subject</label>
-                                <select id="contactSubject" 
-                                        name="subject"
-                                        class="form-input w-full px-4 py-3 bg-dark-surface border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300">
-                                    <option value="">Select a subject</option>
-                                    <option value="general">General Inquiry</option>
-                                    <option value="partnership">Partnership</option>
-                                    <option value="career">Career Opportunities</option>
-                                    <option value="support">Technical Support</option>
-                                    <option value="press">Press & Media</option>
-                                </select>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">Message *</label>
-                                <textarea id="contactMessage" 
-                                          name="message"
-                                          rows="5" 
-                                          required
-                                          class="form-input w-full px-4 py-3 bg-dark-surface border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300 resize-none"
-                                          placeholder="Tell us about your project or inquiry..."></textarea>
-                            </div>
-                            
-                            <button type="submit" class="glow-button w-full" id="contactSubmitBtn">
-                                <i class="fas fa-paper-plane mr-2"></i>
-                                Send Message
-                            </button>
-                            
-                            <div id="contactFormMessage" class="hidden text-center py-4"></div>
-                        </form>
-                    </div>
-
-                    <!-- Contact Info -->
-                    <div class="space-y-8">
-                        <div class="glass-card p-8">
-                            <h3 class="text-2xl font-bold mb-6">Let's Connect</h3>
-                            
-                            <div class="space-y-6">
-                                <div class="flex items-center">
-                                    <div class="w-12 h-12 bg-spark-cyan/20 rounded-lg flex items-center justify-center mr-4">
-                                        <i class="fas fa-envelope text-spark-cyan text-xl"></i>
-                                    </div>
-                                    <div>
-                                        <p class="text-sm text-gray-400">Email us at</p>
-                                        <p class="text-white">sparkgamezstudio@gmail.com</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-dark-surface border-t border-spark-cyan/20 py-12">
-        <div class="container mx-auto px-6">
-            <div class="grid md:grid-cols-4 gap-8">
-                <div class="md:col-span-2">
-                    <div class="flex items-center mb-4">
-                        <img src="attached_assets/Logo.png" alt="Spark Games" class="h-10 w-auto" loading="lazy">
-                    </div>
-                    <p class="text-gray-400 mb-6 max-w-md">
-                        Igniting creativity and sparking innovation to deliver unforgettable gaming adventures 
-                        across all platforms worldwide.
-                    </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-discord"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-youtube"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-twitch"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-spark-cyan">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#about" class="footer-link">About Us</a></li>
-                        <li><a href="#games" class="footer-link">Our Games</a></li>
-                        <li><a href="#careers" class="footer-link">Careers</a></li>
-                        <li><a href="#contact" class="footer-link">Contact</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-4 text-spark-orange">Legal</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
-                <p class="text-gray-400 text-sm">
-                    © 2025 Spark Games. All rights reserved. 
-                    Crafted with <i class="fas fa-heart text-spark-orange mx-1"></i> for gamers worldwide.
-                </p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Application Modal -->
-    <div id="applicationModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
-        <div class="min-h-screen flex items-center justify-center p-4">
-            <div class="bg-dark-surface border border-spark-cyan/30 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                <div class="p-6 border-b border-gray-700">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-2xl font-bold text-spark-cyan" id="modalTitle">Apply for Position</h3>
-                        <button onclick="closeApplicationModal()" class="text-gray-400 hover:text-white transition-colors">
-                            <i class="fas fa-times text-xl"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="p-6">
-                    <form id="applicationForm" class="space-y-6" onsubmit="handleApplicationSubmit(event)">
-                        <input type="hidden" id="applicationPosition" name="position">
-                        
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">First Name *</label>
-                                <input type="text" 
-                                       id="appFirstName" 
-                                       name="firstName"
-                                       required
-                                       class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                       placeholder="Enter your first name">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium mb-2 text-gray-300">Last Name *</label>
-                                <input type="text" 
-                                       id="appLastName" 
-                                       name="lastName"
-                                       required
-                                       class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                       placeholder="Enter your last name">
-                            </div>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Email Address *</label>
-                            <input type="email" 
-                                   id="appEmail" 
-                                   name="email"
-                                   required
-                                   class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                   placeholder="your.email@example.com">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Phone Number</label>
-                            <input type="tel" 
-                                   id="appPhone" 
-                                   name="phone"
-                                   class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                   placeholder="+1 (555) 123-4567">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Portfolio/Website</label>
-                            <input type="url" 
-                                   id="appPortfolio" 
-                                   name="portfolio"
-                                   class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300"
-                                   placeholder="https://your-portfolio.com">
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Years of Experience *</label>
-                            <select id="appExperience" 
-                                    name="experience"
-                                    required
-                                    class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300">
-                                <option value="">Select experience level</option>
-                                <option value="0-1">0-1 years</option>
-                                <option value="2-3">2-3 years</option>
-                                <option value="4-5">4-5 years</option>
-                                <option value="6-10">6-10 years</option>
-                                <option value="10+">10+ years</option>
-                            </select>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Cover Letter *</label>
-                            <textarea id="appCoverLetter" 
-                                      name="coverLetter"
-                                      rows="6" 
-                                      required
-                                      class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300 resize-none"
-                                      placeholder="Tell us why you're perfect for this role and what makes you passionate about game development..."></textarea>
-                        </div>
-                        
-                        <div>
-                            <label class="block text-sm font-medium mb-2 text-gray-300">Resume/CV *</label>
-                            <input type="file" 
-                                   id="appResume" 
-                                   name="resume"
-                                   accept=".pdf,.doc,.docx"
-                                   required
-                                   class="form-input w-full px-4 py-3 bg-dark-bg border border-gray-600 rounded-lg focus:border-spark-cyan focus:outline-none transition-colors duration-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-spark-cyan/10 file:text-spark-cyan hover:file:bg-spark-cyan/20">
-                        </div>
-                        
-                        <div class="flex gap-4">
-                            <button type="button" onclick="closeApplicationModal()" class="flex-1 px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-colors duration-300">
-                                Cancel
-                            </button>
-                            <button type="submit" class="flex-1 glow-button" id="applicationSubmitBtn">
-                                <i class="fas fa-paper-plane mr-2"></i>
-                                Submit Application
-                            </button>
-                        </div>
-                        
-                        <div id="applicationFormMessage" class="hidden text-center py-4"></div>
-                    </form>
-                </div>
-            </div>
-        </div>
+    <div class="roster" role="group" aria-label="Pick a game">
+          <button type="button" class="pick" aria-pressed="true" data-art="attached_assets/games/sheru-bhai.webp" data-pos="88% 50%" data-title="Sheru Bhai: Rise of the Don" data-status="In development for Android" data-href="#making" data-cta="See what we’re making">
+            <img src="attached_assets/games/sheru-bhai.webp" alt="" style="object-position:88% 50%"><span>Sheru Bhai</span>
+          </button>
+          <button type="button" class="pick" aria-pressed="false" data-art="attached_assets/games/emergency-driver.webp" data-pos="100% 50%" data-title="Emergency Driver: City Rescue" data-status="Out now on Android" data-href="#games" data-cta="See our mobile games">
+            <img src="attached_assets/games/emergency-driver.webp" alt="" style="object-position:100% 50%"><span>Emergency Driver</span>
+          </button>
+          <button type="button" class="pick" aria-pressed="false" data-art="attached_assets/games/santa-hero.webp" data-pos="40% 50%" data-title="Santa Needs You!" data-status="Coming to Steam, December 2026" data-href="https://store.steampowered.com/app/5806490/Santa_Needs_You/" data-cta="Wishlist on Steam">
+            <img src="attached_assets/games/santa-hero.webp" alt="" style="object-position:40% 50%"><span>Santa Needs You!</span>
+          </button>
+          <button type="button" class="pick" aria-pressed="false" data-art="attached_assets/games/skyline-hero.webp" data-pos="45% 50%" data-title="Skyline Assassin" data-status="Pre-order on Meta Quest" data-href="https://www.meta.com/en-gb/experiences/skyline-assassin/1175940798938908/" data-cta="Pre-order on Meta Quest">
+            <img src="attached_assets/games/skyline-hero.webp" alt="" style="object-position:45% 50%"><span>Skyline Assassin</span>
+          </button>
+          <button type="button" class="pick" aria-pressed="false" data-art="attached_assets/games/vesper-hero.webp" data-pos="50% 50%" data-title="Vesper Bay: Open World Crime VR" data-status="Pre-order on Meta Quest" data-href="https://www.meta.com/en-gb/experiences/vesper-bay-open-world-crime-vr/1176457082220613/" data-cta="Pre-order on Meta Quest">
+            <img src="attached_assets/games/vesper-hero.webp" alt="" style="object-position:50% 50%"><span>Vesper Bay</span>
+          </button>
+          <button type="button" class="pick" aria-pressed="false" data-art="attached_assets/games/rift-breach.webp" data-pos="22% 50%" data-title="Rift Breach: Survival" data-status="Out now on Meta Quest" data-href="https://www.meta.com/en-gb/experiences/rift-breach-survival/1176531478879840/" data-cta="Get it on Meta Quest">
+            <img src="attached_assets/games/rift-breach.webp" alt="" style="object-position:22% 50%"><span>Rift Breach</span>
+          </button>
     </div>
+  </section>
 
-    <!-- Move non-critical script to end of body -->
-    <script src="script.js" defer></script>
+  <section class="live" id="games">
+    <div class="wrap">
+      <div class="head"><h2>Our mobile games</h2><p>Six Spark Games titles, out now on Android.</p></div>
+      <ul class="shelf">
+        <li class="cart">
+          <img src="attached_assets/games/car-dealer-sim.webp" alt="Car Dealer Sim 2026 icon" width="480" height="480" loading="lazy">
+          <div><h3>Car Dealer Sim 2026</h3><p>Buy cheap, wash, repair and repaint in your own garage, then haggle for a profit in the showroom.</p></div>
+        </li>
+        <li class="cart">
+          <img src="attached_assets/games/snake-io.webp" alt="Snake IO Offline icon" width="480" height="480" loading="lazy">
+          <div><h3>Snake IO Offline</h3><p>Grow, coil and trap your rivals across five modes, up to an 80-snake battle royale. No Wi-Fi needed.</p></div>
+        </li>
+        <li class="cart">
+          <img src="attached_assets/games/emergency-icon.webp" alt="Emergency Driver icon" width="480" height="480" loading="lazy">
+          <div><h3>Emergency Driver</h3><p>Drive the ambulance, police car and fire truck through one open 3D city.</p></div>
+        </li>
+        <li class="cart">
+          <img src="attached_assets/games/supermarket.webp" alt="Supermarket Simulator 3D icon" width="480" height="480" loading="lazy">
+          <div><h3>Supermarket Simulator 3D</h3><p>Stock shelves, set prices and run the till as a corner shop grows into a mega mart.</p></div>
+        </li>
+        <li class="cart">
+          <img src="attached_assets/games/save-my-love.webp" alt="Save My Love icon" width="480" height="480" loading="lazy">
+          <div><h3>Save My Love</h3><p>Draw one line to shield a stickman couple from fire, spikes and water. 50 levels.</p></div>
+        </li>
+        <li class="cart">
+          <img src="attached_assets/games/asmr-cleaning.webp" alt="ASMR Cleaning &amp; Satisfying icon" width="480" height="480" loading="lazy">
+          <div><h3>ASMR Cleaning &amp; Satisfying</h3><p>Scrub carpets, sort fridges and tidy closets in a set of calm, satisfying mini games.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="making" id="making">
+    <div class="wrap">
+      <div class="head"><h2>In the works</h2><p>What’s on our screens right now, including the games we’re building with our partner studio, Titanz Games.</p></div>
+      <article class="feature">
+        <img src="attached_assets/games/sheru-bhai.webp" alt="Sheru, a lion in a white and gold suit, in front of his palace" loading="lazy">
+        <div><p class="status">In development</p><h3>Sheru Bhai: Rise of the Don</h3>
+        <p>A lion with a sharp suit and a sharper tongue works his way from one old jacket to the golden throne. Fourteen story missions in an open city full of animal citizens, with cars, tanks, helicopters and a fighter jet to take.</p>
+        <p class="meta">Android. Spark Games.</p></div>
+      </article>
+      <div class="wips">
+        <article class="wip">
+          <img src="attached_assets/games/emergency-driver.webp" alt="Emergency Driver 1.1 artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Update in progress</p><h3>Emergency Driver 1.1</h3><p>The biggest update yet: 13 step-by-step missions, from CPR to hostage talks to a bus fire, with new handling, graphics and menus.</p><p class="meta">Android. Spark Games.</p></div>
+        </article>
+        <article class="wip">
+          <img src="attached_assets/games/santa-needs-you.webp" alt="Santa Needs You! artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Coming December 2026</p><h3>Santa Needs You!</h3><p>Cut, fold, tape and decorate 100,000 gifts before Christmas Eve, in online co-op for up to four elves.</p><p class="meta">PC, Mac, Linux. With Titanz Games.</p><a class="link" href="https://store.steampowered.com/app/5806490/Santa_Needs_You/" target="_blank" rel="noopener">Wishlist on Steam</a></div>
+        </article>
+        <article class="wip">
+          <img src="attached_assets/games/skyline-assassin.webp" alt="Skyline Assassin artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Pre-order open, coming winter 2026</p><h3>Skyline Assassin</h3><p>Climb by hand, borrow a disguise and take out your target in a VR stealth sandbox above the city.</p><p class="meta">Meta Quest VR. With Titanz Games.</p><a class="link" href="https://www.meta.com/en-gb/experiences/skyline-assassin/1175940798938908/" target="_blank" rel="noopener">Pre-order on Meta Quest</a></div>
+        </article>
+        <article class="wip">
+          <img src="attached_assets/games/crunch-time.webp" alt="Crunch Time artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Pre-order open, coming winter 2026</p><h3>Crunch Time</h3><p>You’re an unlicensed chiropractor. Twist, pull and crack your patients back into shape, or make them much worse.</p><p class="meta">Meta Quest VR. With Titanz Games.</p><a class="link" href="https://www.meta.com/en-gb/experiences/crunch-time/1176599068873081/" target="_blank" rel="noopener">Pre-order on Meta Quest</a></div>
+        </article>
+        <article class="wip">
+          <img src="attached_assets/games/vesper-bay.webp" alt="Vesper Bay: Open World Crime VR artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Pre-order open, coming winter 2027</p><h3>Vesper Bay: Open World Crime VR</h3><p>Go undercover in a crime empire: drive the city, keep your cover and gather the evidence.</p><p class="meta">Meta Quest VR. With Titanz Games.</p><a class="link" href="https://www.meta.com/en-gb/experiences/vesper-bay-open-world-crime-vr/1176457082220613/" target="_blank" rel="noopener">Pre-order on Meta Quest</a></div>
+        </article>
+        <article class="wip">
+          <img src="attached_assets/games/fix-it.webp" alt="Fix It or Fry It artwork" loading="lazy">
+          <div class="wip-body"><p class="status">Pre-order open, coming winter 2027</p><h3>Fix It or Fry It</h3><p>Run a night-market repair cart. Open up broken gadgets, solder carefully and haggle hard, or set it all on fire.</p><p class="meta">Meta Quest VR. With Titanz Games.</p><a class="link" href="https://www.meta.com/en-gb/experiences/fix-it-or-fry-it/1475308822335436/" target="_blank" rel="noopener">Pre-order on Meta Quest</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="record" id="record">
+    <div class="wrap">
+      <div class="head"><h2>Track record</h2><p>Released games from our partner studio, Titanz Games, and games our founder Hassan built with other teams.</p></div>
+      <h3 class="group">With Titanz Games</h3>
+      <div class="pasts">
+        <article class="past">
+          <img src="attached_assets/games/rift-breach.webp" alt="Rift Breach: Survival" loading="lazy">
+          <h4>Rift Breach: Survival</h4>
+          <p>Craft every tool by hand, hunt to stay alive and beat six guardians to rebuild your helicopter.</p><p class="meta">Meta Quest. Out now</p><a class="link" href="https://www.meta.com/en-gb/experiences/rift-breach-survival/1176531478879840/" target="_blank" rel="noopener">Meta Quest store</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/crime-scene-cleaning.webp" alt="Crime Scene Cleaning Simulator VR" loading="lazy">
+          <h4>Crime Scene Cleaning Simulator VR</h4>
+          <p>Scrub, bag and dispose before the police arrive. Coming to SteamVR as The Evidence Cleaner.</p><p class="meta">Meta Quest. Out now</p><a class="link" href="https://www.meta.com/en-gb/experiences/crime-scene-cleaning-simulator-vr/25738386829117963/" target="_blank" rel="noopener">Meta Quest store</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/amygdala.webp" alt="The Amygdala Protocol" loading="lazy">
+          <h4>The Amygdala Protocol</h4>
+          <p>A private detective searches an asylum for a missing doctor in this first-person horror game.</p><p class="meta">PC. Released November 2025</p><a class="link" href="https://store.steampowered.com/app/3822180/The_Amygdala_Protocol/" target="_blank" rel="noopener">Steam store</a>
+        </article>
+      </div>
+      <ul class="minis">
+        <li><img src="attached_assets/games/internet-cafe.webp" alt="" width="320" height="320" loading="lazy"><h4>Internet Cafe Tycoon</h4><p class="meta">Business sim, iOS</p></li>
+        <li><img src="attached_assets/games/party-beast.webp" alt="" width="320" height="320" loading="lazy"><h4>Party Beast 3D</h4><p class="meta">Ragdoll brawler, iOS</p></li>
+        <li><img src="attached_assets/games/zombie-puzzle.webp" alt="" width="320" height="320" loading="lazy"><h4>Zombie Puzzle</h4><p class="meta">Colour sorting, iOS</p></li>
+        <li><img src="attached_assets/games/tap-drifter.webp" alt="" width="320" height="320" loading="lazy"><h4>Tap Drifter</h4><p class="meta">Arcade drifting, mobile</p></li>
+        <li><img src="attached_assets/games/fruit-merge.webp" alt="" width="320" height="320" loading="lazy"><h4>Fruit Merge</h4><p class="meta">Merge puzzle, mobile</p></li>
+        <li><img src="attached_assets/games/map-box.webp" alt="" width="320" height="320" loading="lazy"><h4>Map Box</h4><p class="meta">Sandbox builder, PC</p></li>
+        <li><img src="attached_assets/games/strategotchi.webp" alt="" width="320" height="320" loading="lazy"><h4>Strategotchi</h4><p class="meta">Strategy, web</p></li>
+      </ul>
+      <p class="more"><a class="btn btn-dark" href="https://www.meta.com/en-gb/experiences/profile/27263218083369769/" target="_blank" rel="noopener">VR games on the Meta store</a><a class="link" href="https://titanzgame.com/" target="_blank" rel="noopener">Visit titanzgame.com</a></p>
+      <h3 class="group">Mobile hits for publishers</h3>
+      <div class="pasts pasts-mobile">
+        <article class="past">
+          <img src="attached_assets/games/surgery.webp" alt="Surgery Simulator: Doctor Game" loading="lazy">
+          <h4>Surgery Simulator: Doctor Game</h4><p class="count">10M+ downloads</p>
+          <p>Surgery mini games and a hospital to run.</p><p class="meta">Built by the Titanz Games team</p><a class="link" href="https://play.google.com/store/apps/details?id=com.sg.hospital.simulator.game" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/border-patrol.webp" alt="Border Patrol Police" loading="lazy">
+          <h4>Border Patrol Police</h4><p class="count">10M+ downloads</p>
+          <p>Run the checkpoint: inspect vehicles, check papers and catch smugglers.</p><p class="meta">Published by Shockwave Games</p><a class="link" href="https://play.google.com/store/apps/details?id=com.shockwavegames.border.patrol.police.simulator" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/car-dealer.webp" alt="Car Trade Dealership Simulator" loading="lazy">
+          <h4>Car Trade Dealership Simulator</h4><p class="count">5M+ downloads</p>
+          <p>Buy, haggle and flip cars to grow a dealership.</p><p class="meta">Published by Shockwave Games</p><a class="link" href="https://play.google.com/store/apps/details?id=com.shockwavegames.car.dealer.job.simulator" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/car-thief.webp" alt="Car Thief Simulator" loading="lazy">
+          <h4>Car Thief Simulator</h4><p class="count">1M+ downloads</p>
+          <p>Steal, race and escape the police.</p><p class="meta">Published by Shockwave Games</p><a class="link" href="https://play.google.com/store/apps/details?id=com.shockwavegames.car.thief.simulator" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/blade-spinner.webp" alt="Blade Spinner Arena" loading="lazy">
+          <h4>Blade Spinner Arena</h4><p class="count">500K+ downloads</p>
+          <p>Spin, grow and knock rivals out of the arena.</p><p class="meta">Published by Blackfoot Games</p><a class="link" href="https://play.google.com/store/apps/details?id=com.blackfootgames.blade.spin.battle.arena" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/epic-war.webp" alt="Epic War Simulator" loading="lazy">
+          <h4>Epic War Simulator</h4><p class="count">100K+ downloads</p>
+          <p>Place your army and watch the battle play out.</p><p class="meta">Published by Shockwave Games</p><a class="link" href="https://play.google.com/store/apps/details?id=com.shockwavegames.epicbattle.worldofwar" target="_blank" rel="noopener">Google Play</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/paintball.webp" alt="Paintball Battle Arena" loading="lazy">
+          <h4>Paintball Battle Arena</h4>
+          <p>5v5 online paintball matches.</p><p class="meta">For Shockwave Games</p>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/crypto-pc.webp" alt="Crypto Mining PC Builder" loading="lazy">
+          <h4>Crypto Mining PC Builder</h4>
+          <p>Build mining rigs and grow the operation.</p><p class="meta">Mobile tycoon game</p>
+        </article>
+      </div>
+      <h3 class="group">VR, AR and metaverse</h3>
+      <div class="pasts">
+        <article class="past past-lead">
+          <img src="attached_assets/games/xana.webp" alt="XANA Metaverse" loading="lazy">
+          <h4>XANA Metaverse</h4>
+          <p>Multiplayer worlds and live concerts on mobile, PC, web and VR.</p><p class="meta">Noborderz Innovations, 2022 to 2025</p><a class="link" href="https://xana.net" target="_blank" rel="noopener">Visit xana.net</a>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/penpenz.webp" alt="Penpenz" loading="lazy">
+          <h4>Penpenz</h4>
+          <p>A multiplayer party racing game with Web3 features.</p><p class="meta">Party racing</p>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/monster-hunter-vr.webp" alt="Monster Hunter VR" loading="lazy">
+          <h4>Monster Hunter VR</h4>
+          <p>A dark VR horror shooter.</p><p class="meta">VR shooter</p>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/arc-vision.webp" alt="ARC Vision" loading="lazy">
+          <h4>ARC Vision</h4>
+          <p>Walk through buildings before they are built.</p><p class="meta">Arc Vision. Gear VR and Cardboard</p>
+        </article>
+        <article class="past">
+          <img src="attached_assets/games/vr-rc.webp" alt="VR RC with Leap Motion" loading="lazy">
+          <h4>VR RC with Leap Motion</h4>
+          <p>Drive a real RC car with hand gestures and see its camera in VR.</p><p class="meta">VR and hardware</p>
+        </article>
+      </div>
+      <p class="also"><strong>Also built at Titanz Games:</strong> the Novum web metaverse, and the PC games Shotgun 2D, Car Racing and Horror Lab.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="story">
+        <h2>A small studio with a lot of games in it</h2>
+        <div>
+          <p>Spark Games started in 2019 with a few developers and artists who wanted to make games that bring people together. We now build for mobile, PC, VR and the web.</p>
+          <p>We care about ideas that feel new, games designed around the player, and solid engineering underneath.</p>
+          <p class="facts"><span><strong>50+</strong> projects completed</span><span><strong>20+</strong> happy clients</span></p>
+        </div>
+      </div>
+      <ul class="team">
+        <li><img src="attached_assets/team/hassan.webp" alt="Cartoon portrait of Hassan" loading="lazy"><h3>Hassan</h3><p>CEO</p></li>
+        <li><img src="attached_assets/team/hafsa.webp" alt="Cartoon portrait of Hafsa" loading="lazy"><h3>Hafsa</h3><p>CTO and HR Manager</p></li>
+        <li><img src="attached_assets/team/alishba.webp" alt="Cartoon portrait of Alishba" loading="lazy"><h3>Alishba</h3><p>Creative Director</p></li>
+        <li><img src="attached_assets/team/yusuf.webp" alt="Cartoon portrait of Yusuf" loading="lazy"><h3>Yusuf</h3><p>Production Director</p></li>
+        <li><img src="attached_assets/team/ali.webp" alt="Cartoon portrait of Ali" loading="lazy"><h3>Ali</h3><p>Lead Developer</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="careers" id="careers">
+    <div class="wrap">
+      <div class="head"><h2>Join the team</h2><p>Both roles are full-time and remote.</p></div>
+      <div class="jobs">
+        <article><h3>Game Artist</h3><p>Create concept art, 2D graphics and visual assets, and help keep every project looking its best.</p><p class="meta">Digital art, concept design, Adobe Creative Suite</p><button class="btn" type="button" data-job="Game Artist">Apply as an artist</button></article>
+        <article><h3>Unity Developer</h3><p>Build gameplay in Unity and C#, and ship it across mobile, PC and VR.</p><p class="meta">Unity, C#, cross-platform development</p><button class="btn" type="button" data-job="Unity Developer">Apply as a developer</button></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div><h2>Got a game in mind?</h2><p>Tell us about your project, a partnership, or a problem with one of our games.</p><a class="mail" href="mailto:sparkgamezstudio@gmail.com">sparkgamezstudio@gmail.com</a></div>
+      <form id="contactForm">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Subject<select name="subject"><option>General question</option><option>Partnership</option><option>Game support</option><option>Press</option></select></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn btn-dark" type="submit">Write the email</button>
+        <p class="note" role="status">This opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="attached_assets/Logo.png" alt="Spark Games" loading="lazy">
+    <nav aria-label="Footer"><a href="index.html#games">Games</a><a href="mailto:sparkgamezstudio@gmail.com">Email</a><a href="privacy-policy.html">Privacy Policy</a></nav>
+    <p>© 2026 Spark Games. All rights reserved.</p>
+  </div>
+</footer>
+
+<dialog id="applyDialog" aria-labelledby="applyTitle">
+  <form id="applyForm">
+    <h2 id="applyTitle">Apply</h2>
+    <input type="hidden" name="position">
+    <label>Full name<input name="name" autocomplete="name" required></label>
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Portfolio link (optional)<input name="portfolio" type="url" placeholder="https://"></label>
+    <label>Experience<select name="experience" required><option value="">Choose one</option><option>0 to 1 years</option><option>2 to 3 years</option><option>4 to 5 years</option><option>6 to 10 years</option><option>More than 10 years</option></select></label>
+    <label>Why this role?<textarea name="letter" rows="4" required></textarea></label>
+    <p class="note" role="status">This opens your email app with the application filled in. Attach your CV there before you send it.</p>
+    <div class="row"><button class="btn" type="submit">Write the email</button><button class="btn btn-ghost" type="button" id="applyClose">Cancel</button></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
 </body>
 </html>
