@@ -73,6 +73,11 @@ h1 span{color:var(--yellow)}
 .cart img{width:128px;height:128px;border-radius:28px;border:5px solid var(--plum)}
 .cart h3{font-size:1.375rem;margin-bottom:6px}
 .cart p{font-size:1rem;line-height:1.45}
+.cart .link{display:inline-block;margin-top:8px}
+.cart-all{grid-column:2/-1;align-self:center}
+.live .feature{color:var(--white);margin-bottom:48px}
+.live .feature .meta{color:var(--lilac)}
+.live .feature .btn{justify-self:start}
 
 .making{background:var(--plum)}
 .making .meta{color:var(--lilac)}
@@ -156,6 +161,7 @@ dialog h2{font-size:2rem}
 
 @media (max-width:1000px){
   .shelf,.wips{grid-template-columns:1fr 1fr}
+  .cart-all{grid-column:auto}
   .minis{grid-template-columns:repeat(4,1fr)}
   .pasts,.pasts-mobile{grid-template-columns:1fr 1fr}
   .team{grid-template-columns:repeat(3,1fr)}
